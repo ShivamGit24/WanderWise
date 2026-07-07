@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderWise - Travel Budget & Itinerary Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">WanderWise</div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-btn active" data-target="home-page">Home</a></li>
+            <li><a href="#" class="nav-btn" data-target="budget-page">Budget</a></li>
+            <li><a href="#" class="nav-btn" data-target="itinerary-page">Itinerary</a></li>
+            <li><a href="#" class="nav-btn" data-target="packing-page">Packing List</a></li>
+        </ul>
+    </nav>
+    <main class="content-container">
+
+        <section id="home-page" class="page-section active">
+            <div class="hero">
+                <h1>Plan Your Next Adventure Seamlessly</h1>
+                <p>Budget, schedule, and pack all in one place.</p>
+                <div class="search-box">
+                    <input type="text" placeholder="Where to next? (e.g., Darjeeling)">
+                    <button>Search</button>
+                </div>
+            </div>
+            
+            <div class="destinations-section">
+                <h2 id="gallery-title">Popular Destinations</h2>
+                <div id="destinations-grid" class="cards-grid">
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=600&auto=format&fit=crop'); background-size: cover; background-position: center; height: 200px; width: 100%;"></div>
+                        <h3>Darjeeling</h3>
+                        <p>Experience the scenic tea gardens and majestic hills.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1605649487212-47bdab064df7?q=80&w=600&auto=format&fit=crop'); background-size: cover; background-position: center; height: 200px; width: 100%;"></div>
+                        <h3>Manali</h3>
+                        <p>A beautiful escape into snowy peaks and adventure.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=600&auto=format&fit=crop'); background-size: cover; background-position: center; height: 200px; width: 100%;"></div>
+                        <h3>Goa</h3>
+                        <p>Relax on pristine sunny beaches and vibrant culture.</p>
+                    </div>
+                </div>
+                <div id="search-gallery-grid" class="cards-grid" style="display: none;"></div>
+            </div>
+        </section>
+
+        <section id="budget-page" class="page-section">
+            <h2>Trip Budget Calculator</h2>
+            <div class="budget-container">
+                <div class="input-form">
+                    <div class="input-group">
+                        <label>Total Distance (km)</label>
+                        <input type="number" id="distance" placeholder="e.g., 500">
+                    </div>
+                    <div class="input-group">
+                        <label>Vehicle Mileage (km/liter)</label>
+                        <input type="number" id="mileage" placeholder="e.g., 15">
+                    </div>
+                    <div class="input-group">
+                        <label>Fuel Price (per liter)</label>
+                        <input type="number" id="fuel-price" placeholder="e.g., 100">
+                    </div>
+                    <div class="input-group">
+                        <label>Hotel Cost (per night)</label>
+                        <input type="number" id="hotel-cost" placeholder="e.g., 2000">
+                    </div>
+                    <div class="input-group">
+                        <label>Number of Days</label>
+                        <input type="number" id="trip-days" placeholder="e.g., 4">
+                    </div>
+                    <div class="input-group">
+                        <label>Food Cost (per day)</label>
+                        <input type="number" id="food-cost" placeholder="e.g., 500">
+                    </div>
+                    <button id="calc-btn">Calculate Total Cost</button>
+                </div>
+
+                <div class="output-display">
+                    <h3>Cost Breakdown</h3>
+                    <p>Estimated Fuel Cost: <span id="out-fuel">₹0</span></p>
+                    <p>Estimated Hotel Cost: <span id="out-hotel">₹0</span></p>
+                    <p>Estimated Food Cost: <span id="out-food">₹0</span></p>
+                    <hr>
+                    <h3>Total Trip Cost: <span id="out-total">₹0</span></h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="itinerary-page" class="page-section">
+            <h2>Itinerary Builder</h2>
+            <div class="itinerary-form">
+                <input type="text" id="itinerary-day" placeholder="e.g., Day 1">
+                <textarea id="itinerary-activities" placeholder="e.g., Reach Darjeeling, Visit Mall Road (Separate items with commas or newlines)"></textarea>
+                <button id="add-itinerary-btn">Add to Itinerary</button>
+            </div>
+            <div id="itinerary-list" class="display-list"></div>
+        </section>
+
+        <section id="packing-page" class="page-section">
+            <h2>Packing Checklist</h2>
+            <div class="packing-form">
+                <input type="text" id="packing-item" placeholder="e.g., Jacket, Charger, Medicine">
+                <button id="add-packing-btn">Add Item</button>
+            </div>
+            <ul id="packing-list" class="checklist"></ul>
+        </section>
+
+    </main>
+</body>
+</html>
