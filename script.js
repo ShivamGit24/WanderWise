@@ -21,61 +21,81 @@ document.addEventListener('DOMContentLoaded', () => {
     const galleryTitle = document.getElementById('gallery-title');
     const defaultGrid = document.getElementById('destinations-grid');
     const searchGrid = document.getElementById('search-gallery-grid');
+    const ACCESS_KEY = "qZOo12xMZ4DNJ9Sw_Nd7MvokbkMYsobdrt_FgI5jD4M";
 
-    searchButton.addEventListener('click', () => {
-        const userInput = searchInput.value.trim().toLowerCase();
+    searchButton.addEventListener("click", async () => {
 
-        if (userInput === '') {
-            galleryTitle.innerText = "Popular Destinations";
-            defaultGrid.style.display = "grid";
-            searchGrid.style.display = "none";
+        const city = searchInput.value.trim();
+
+        if(city===""){
+            galleryTitle.innerText="Popular Destinations";
+            defaultGrid.style.display="grid";
+            searchGrid.style.display="none";
             return;
         }
 
-        defaultGrid.style.display = "none";
-        searchGrid.style.display = "grid";
+        defaultGrid.style.display="none";
+        searchGrid.style.display="grid";
+        galleryTitle.innerText=`Exploring ${city}...`;
 
-        if (userInput === 'darjeeling') {
-            galleryTitle.innerText = "Exploring Darjeeling...";
-            searchGrid.innerHTML = `
+        try{
+
+            const response = await fetch(
+                `https://api.unsplash.com/search/photos?query=${encodeURIComponent(city)}&per_page=6&client_id=${ACCESS_KEY}`
+            );
+
+            const data = await response.json();
+
+            searchGrid.innerHTML="";
+
+            if(data.results.length===0){
+
+                searchGrid.innerHTML=`
+                <div class="card" style="grid-column:1/-1;text-align:center;padding:2rem;">
+                    <h3>No images found.</h3>
+                    <p>Try another destination.</p>
+                </div>
+                `;
+
+                return;
+            }
+
+            data.results.forEach(photo=>{
+
+                searchGrid.innerHTML+=`
                 <div class="card">
-                    <div class="card-img" style="background: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=500') center/cover;"></div>
-                    <h3>Tiger Hill</h3>
-                    <p>Beautiful sunrise views over Mount Kanchenjunga.</p>
+
+                    <div class="card-img"
+                    style="background-image:url('${photo.urls.regular}');
+                    background-size:cover;
+                    background-position:center;
+                    height:200px;">
+                    </div>
+
+                    <h3>${city}</h3>
+
+                    <p>${photo.alt_description || "Beautiful destination"}</p>
+
                 </div>
-                <div class="card">
-                    <div class="card-img" style="background: url('https://images.unsplash.com/photo-1626082896492-766af4eb6501?w=500') center/cover;"></div>
-                    <h3>Rock Garden</h3>
-                    <p>A beautiful terraced picnic garden with natural waterfalls.</p>
-                </div>
-            `;
-        } 
-        else if (userInput === 'manali') {
-            galleryTitle.innerText = "Exploring Manali...";
-            searchGrid.innerHTML = `
-                <div class="card">
-                    <div class="card-img" style="background: url('https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=500') center/cover;"></div>
-                    <h3>Solang Valley</h3>
-                    <p>Famous for adventure sports, skiing, and snow fields.</p>
-                </div>
-                <div class="card">
-                    <div class="card-img" style="background: url('https://images.unsplash.com/photo-1597074866923-dc0589150358?w=500') center/cover;"></div>
-                    <h3>Old Manali</h3>
-                    <p>Charming trails, old orchards, and a peaceful atmosphere.</p>
-                </div>
-            `;
-        } 
-        else {
-            galleryTitle.innerText = `Result for "${searchInput.value}"`;
-            searchGrid.innerHTML = `
-                <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 2.5rem;">
-                    <h3>📍 Ready to visit ${searchInput.value}!</h3>
-                    <p style="margin-top: 0.5rem; color: var(--text-muted);">We don't have photo gallery mockups for this specific spot, but you can jump straight to the Budget or Itinerary tabs to plan your route!</p>
-                </div>
-            `;
+                `;
+
+            });
+
         }
-    });
+        catch(error){
 
+            console.error(error);
+
+            searchGrid.innerHTML=`
+            <div class="card" style="grid-column:1/-1;text-align:center;padding:2rem;">
+                <h3>Something went wrong.</h3>
+                <p>Please try again later.</p>
+            </div>
+            `;
+
+        }
+
+    });
     searchInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
             searchButton.click();
